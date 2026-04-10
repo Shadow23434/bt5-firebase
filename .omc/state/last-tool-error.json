@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cd \\\"c:/projects/App-MiniProject02\\\" && mv \\\"Miniproject02\\\" \\\"bt5-firebase\\\" && ls -la \\\"c:/projects/App-MiniProject02\\\"\",\"timeout\":120000,\"description\":\"Rename project folder from parent...",
+  "error": "Exit code 1\nmv: cannot move 'Miniproject02' to 'bt5-firebase': Device or resource busy",
+  "timestamp": "2026-04-10T03:52:12.381Z",
+  "retry_count": 2
+}
