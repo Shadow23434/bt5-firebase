@@ -24,20 +24,20 @@ public class LoginActivity extends AppCompatActivity {
         MaterialToolbar toolbar = findViewById(R.id.topAppBar);
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        TextInputEditText edtUsername = findViewById(R.id.edtUsername);
+        TextInputEditText edtEmail = findViewById(R.id.edtEmail);
         TextInputEditText edtPassword = findViewById(R.id.edtPassword);
         MaterialButton btnLogin = findViewById(R.id.btnLogin);
 
         btnLogin.setOnClickListener(v -> {
-            String username = edtUsername.getText() == null ? "" : edtUsername.getText().toString().trim();
+            String email = edtEmail.getText() == null ? "" : edtEmail.getText().toString().trim();
             String password = edtPassword.getText() == null ? "" : edtPassword.getText().toString().trim();
 
-            if (TextUtils.isEmpty(username) || TextUtils.isEmpty(password)) {
-                Toast.makeText(this, "Please enter username and password", Toast.LENGTH_SHORT).show();
+            if (TextUtils.isEmpty(email) || TextUtils.isEmpty(password)) {
+                Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            UserEntity user = AppDatabase.getInstance(this).userDao().login(username, password);
+            UserEntity user = AppDatabase.getInstance(this).userDao().login(email, password);
             if (user == null) {
                 Toast.makeText(this, "Invalid credentials", Toast.LENGTH_SHORT).show();
                 return;

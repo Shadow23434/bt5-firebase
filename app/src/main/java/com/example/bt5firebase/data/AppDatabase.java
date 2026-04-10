@@ -27,7 +27,7 @@ import com.example.bt5firebase.data.model.UserEntity;
                 ShowtimeEntity.class,
                 TicketEntity.class
         },
-        version = 1,
+        version = 2,
         exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -66,8 +66,8 @@ public abstract class AppDatabase extends RoomDatabase {
     }
 
     private static void seed(SupportSQLiteDatabase db) {
-        db.execSQL("INSERT INTO Users (username, password, full_name) VALUES ('user1', '123456', 'Nguyen Van A')");
-        db.execSQL("INSERT INTO Users (username, password, full_name) VALUES ('user2', '123456', 'Tran Thi B')");
+        db.execSQL("INSERT INTO Users (username, password, full_name) VALUES ('user1@gmail.com', '123456', 'Nguyen Van A')");
+        db.execSQL("INSERT INTO Users (username, password, full_name) VALUES ('user2@gmail.com', '123456', 'Tran Thi B')");
 
         db.execSQL("INSERT INTO Movies (title, genre, duration_minutes, rating) VALUES ('Dune: Part Two', 'Sci-Fi', 166, '8.7')");
         db.execSQL("INSERT INTO Movies (title, genre, duration_minutes, rating) VALUES ('Inside Out 2', 'Animation', 96, '8.0')");

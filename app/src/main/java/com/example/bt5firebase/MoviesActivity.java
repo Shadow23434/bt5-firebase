@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.bt5firebase.data.AppDatabase;
+import com.example.bt5firebase.data.dao.MovieDao;
 import com.example.bt5firebase.data.model.MovieEntity;
 import com.example.bt5firebase.ui.adapter.MovieAdapter;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -26,7 +27,23 @@ public class MoviesActivity extends AppCompatActivity {
         RecyclerView recyclerView = findViewById(R.id.rvMovies);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        List<MovieEntity> movies = AppDatabase.getInstance(this).movieDao().getAll();
+        MovieDao movieDao = AppDatabase.getInstance(this).movieDao();
+        ensureAvengersEndgame(movieDao);
+
+        List<MovieEntity> movies = movieDao.getAll();
         recyclerView.setAdapter(new MovieAdapter(movies));
+    }
+
+    private void ensureAvengersEndgame(MovieDao movieDao) {
+        if (movieDao.countByTitle("Avengers: Endgame") > 0) {
+            return;
+        }
+
+        MovieEntity movie = new MovieEntity();
+        movie.title = "Avengers: Endgame";
+        movie.genre = "Action, Sci-Fi";
+        movie.durationMinutes = 181;
+        movie.rating = "8.4";
+        movieDao.insert(movie);
     }
 }
